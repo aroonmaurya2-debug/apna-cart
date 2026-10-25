@@ -122,3 +122,66 @@ button:disabled { opacity: .65; cursor: not-allowed; }
 /* Additional image-backed promotional slides */
 .hero-banner.banner-slide-3 { background-image: linear-gradient(110deg, rgba(26,42,90,.95), rgba(49,100,179,.82), rgba(28,178,201,.62)), url('https://images.unsplash.com/photo-1511707171637-5f897ff02aa9?auto=format&fit=crop&w=1400&q=85'); background-size: cover; background-position: center; }
 .hero-banner.banner-slide-4 { background-image: linear-gradient(110deg, rgba(70,48,28,.95), rgba(153,102,50,.82), rgba(213,167,92,.62)), url('https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1400&q=85'); background-size: cover; background-position: center; }
+
+
+/* Mobile bottom navigation: compact, aligned, and safe-area aware */
+.app-shell { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+.bottom-nav {
+  left: 8px;
+  right: 8px;
+  bottom: max(5px, env(safe-area-inset-bottom, 0px));
+  height: 60px;
+  padding: 4px 6px;
+  border-radius: 18px;
+  border: 1px solid #dcebe3;
+  background: rgba(255,255,255,.98);
+  box-shadow: 0 4px 18px rgba(18,76,49,.12);
+  align-items: stretch;
+  gap: 3px;
+}
+.bottom-nav button {
+  flex: 1 1 25%;
+  width: 25%;
+  max-width: none;
+  min-height: 0;
+  padding: 3px 1px;
+  border-radius: 13px;
+  gap: 0;
+  font-size: 10px;
+  line-height: 1.15;
+  font-weight: 750;
+}
+.bottom-nav button span {
+  display: block;
+  font-size: 20px;
+  line-height: 23px;
+  height: 23px;
+}
+.bottom-nav button label {
+  display: block;
+  font-size: 10px;
+  line-height: 12px;
+  white-space: nowrap;
+}
+.bottom-nav button.active {
+  background: #eaf8f0;
+  color: #087e4c;
+}
+.bottom-nav button.active:after {
+  bottom: 1px;
+  width: 18px;
+  height: 2px;
+}
+@media (max-width: 430px) {
+  .bottom-nav {
+    left: 6px;
+    right: 6px;
+    bottom: max(4px, env(safe-area-inset-bottom, 0px));
+    height: 58px;
+    padding: 3px 4px;
+    border-radius: 17px;
+  }
+  .bottom-nav button { font-size: 10px; }
+  .bottom-nav button span { font-size: 19px; line-height: 22px; height: 22px; }
+  .bottom-nav button label { font-size: 9px; line-height: 11px; }
+}
