@@ -48,6 +48,12 @@ jobs:
       - name: Sync Capacitor assets
         run: npx cap sync android
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android 16 SDK
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
