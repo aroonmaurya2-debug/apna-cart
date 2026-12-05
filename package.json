@@ -32,11 +32,12 @@
     "react-dom": "^19.2.8",
     "typescript": "~6.0.2",
     "vite": "^8.2.2",
-    "@capacitor/core": "^7.4.3"
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/android": "^8.0.0"
   },
   "devDependencies": {
     "concurrently": "^9.2.1",
     "oxlint": "^1.79.0",
-    "@capacitor/cli": "^7.4.3"
+    "@capacitor/cli": "^8.0.0"
   }
 }
