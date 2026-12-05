@@ -8,6 +8,7 @@ on:
       - "capacitor.config.ts"
       - "index.html"
       - "index.css"
+      - "src/index.css"
       - "public/**"
       - ".github/workflows/android-build.yml"
 
