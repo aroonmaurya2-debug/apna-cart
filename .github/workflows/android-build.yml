@@ -62,7 +62,28 @@ jobs:
         run: npx cap sync android
 
       - name: Apply Apna Cart Android launcher icon
-        run: npx capacitor-assets generate --android
+        run: |
+          npx capacitor-assets generate --android
+          node <<'NODE'
+          const sharp = require('sharp');
+          const fs = require('fs');
+          const path = require('path');
+          const densities = { mdpi: 48, hdpi: 72, xhdpi: 96, xxhdpi: 144, xxxhdpi: 192 };
+          (async () => {
+            for (const [density, size] of Object.entries(densities)) {
+              const dir = path.join('android/app/src/main/res', 'mipmap-' + density);
+              fs.mkdirSync(dir, { recursive: true });
+              for (const name of ['ic_launcher.png', 'ic_launcher_round.png']) {
+                await sharp('assets/icon-only.png').resize(size, size, { fit: 'contain' }).png().toFile(path.join(dir, name));
+              }
+            }
+            const adaptive = 'android/app/src/main/res/mipmap-anydpi-v26';
+            for (const name of ['ic_launcher.xml', 'ic_launcher_round.xml']) {
+              const file = path.join(adaptive, name);
+              if (fs.existsSync(file)) fs.unlinkSync(file);
+            }
+          })().catch(err => { console.error(err); process.exit(1); });
+          NODE
 
       - name: Build debug APK
         working-directory: android
